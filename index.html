@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta — Huellitas de Felicidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7F0;
+    --paper:#FFFFFF;
+    --ink:#2E2A26;
+    --soft-ink:#6B6259;
+    --green:#5C8A6A;
+    --green-deep:#3F6B4D;
+    --peach:#E8A87C;
+    --peach-soft:#F4D5BE;
+    --line:#EAE2D6;
+    --shadow:0 2px 24px rgba(92,138,106,.10);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:18px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;font-weight:600}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,#5C8A6A 0%,#3F6B4D 100%);
+    color:#fff;
+    padding:64px 0 72px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-80px;top:-80px;
+    width:320px;height:320px;border-radius:50%;
+    background:rgba(255,255,255,.06);
+  }
+  .hero::before{
+    content:"";position:absolute;left:-60px;bottom:-100px;
+    width:240px;height:240px;border-radius:50%;
+    background:rgba(255,255,255,.05);
+  }
+  .paw{font-size:40px;margin-bottom:18px;display:block}
+  .eyebrow{
+    font-family:'Nunito';font-weight:700;text-transform:uppercase;
+    letter-spacing:.14em;font-size:13px;color:var(--peach-soft);
+    margin-bottom:14px;
+  }
+  .hero h1{font-size:clamp(34px,6vw,52px);color:#fff;margin-bottom:18px;font-weight:600}
+  .hero p{font-size:20px;max-width:620px;color:rgba(255,255,255,.92)}
+  .hero .who{margin-top:28px;font-size:16px;color:rgba(255,255,255,.8)}
+
+  /* Sections */
+  section{padding:54px 0}
+  .section-label{
+    font-family:'Nunito';font-weight:700;text-transform:uppercase;
+    letter-spacing:.14em;font-size:13px;color:var(--green);
+    margin-bottom:12px;
+  }
+  h2{font-size:clamp(26px,4vw,36px);margin-bottom:8px;color:var(--ink)}
+  .lead{color:var(--soft-ink);font-size:19px;margin-bottom:28px;max-width:640px}
+
+  /* Problem cards */
+  .stat-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px}
+  .stat{
+    flex:1;min-width:200px;background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+  }
+  .stat .num{font-family:'Fraunces';font-size:40px;font-weight:600;color:var(--green-deep);line-height:1}
+  .stat .lbl{color:var(--soft-ink);font-size:15px;margin-top:8px}
+  .stat.highlight{background:#FCEEE3;border-color:var(--peach-soft)}
+  .stat.highlight .num{color:var(--peach)}
+
+  /* What you get */
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;box-shadow:var(--shadow);margin-bottom:18px;
+    display:flex;gap:20px;align-items:flex-start;
+  }
+  .card .ic{
+    flex-shrink:0;width:52px;height:52px;border-radius:16px;
+    background:#EAF2EC;display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+  }
+  .card h3{font-size:21px;margin-bottom:6px}
+  .card p{color:var(--soft-ink);font-size:16.5px}
+
+  /* Steps / timeline */
+  .steps{counter-reset:step;margin-top:24px}
+  .step{
+    display:flex;gap:20px;align-items:flex-start;padding:20px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .step:last-child{border-bottom:none}
+  .step .dot{
+    counter-increment:step;flex-shrink:0;
+    width:42px;height:42px;border-radius:50%;
+    background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces';font-weight:600;font-size:19px;
+  }
+  .step .dot::before{content:counter(step)}
+  .step h3{font-size:19px;margin-bottom:3px}
+  .step p{color:var(--soft-ink);font-size:16px}
+
+  /* Price */
+  .price-box{
+    background:var(--paper);border:2px solid var(--green);
+    border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);
+    text-align:center;margin-top:10px;
+  }
+  .price-box .tag{font-family:'Nunito';font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--green);margin-bottom:10px}
+  .price-box .amount{font-family:'Fraunces';font-size:48px;font-weight:600;color:var(--ink);line-height:1}
+  .price-box .pay{color:var(--soft-ink);margin-top:8px;font-size:16px}
+  .price-grid{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+  .price-grid .price-box{flex:1;min-width:260px;margin-top:0}
+  .price-box.month{border-color:var(--peach)}
+  .price-box.month .tag{color:var(--peach)}
+  .price-box.month .amount{font-size:38px}
+  .incl{text-align:left;margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+  .incl li{list-style:none;padding:7px 0 7px 30px;position:relative;color:var(--soft-ink);font-size:16px}
+  .incl li::before{content:"🐾";position:absolute;left:0;top:6px;font-size:15px}
+  .note{font-size:14.5px;color:var(--soft-ink);background:#F5F0E8;border-radius:14px;padding:14px 18px;margin-top:18px}
+
+  /* Payment methods */
+  .pay-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:18px;text-align:center}
+  .pay-methods{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .pay-methods span{background:#EAF2EC;color:var(--green-deep);font-weight:700;font-size:15px;padding:10px 18px;border-radius:50px;border:1px solid #CFE0D4}
+
+  /* System box */
+  .system-box{background:#EAF2EC;border:1px solid #CFE0D4;border-radius:var(--radius);padding:32px;margin-top:26px}
+  .sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .sys-item{display:flex;gap:13px;align-items:flex-start}
+  .sys-item span{font-size:24px;flex-shrink:0}
+  .sys-item strong{display:block;font-size:16.5px;color:var(--ink);margin-bottom:2px}
+  .sys-item p{color:var(--soft-ink);font-size:15px;margin:0}
+  @media (max-width:600px){.sys-grid{grid-template-columns:1fr}}
+
+  /* Upsell */
+  .upsell{background:#FCEEE3;border-radius:var(--radius);padding:34px;border:1px dashed var(--peach)}
+  .upsell h2{color:var(--green-deep)}
+  .up-item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--peach-soft)}
+  .up-item:last-child{border-bottom:none}
+  .up-item .ic{font-size:28px;flex-shrink:0}
+  .up-item h3{font-size:19px;margin-bottom:3px}
+  .up-item p{color:var(--soft-ink);font-size:16px}
+  .up-item .pp{font-family:'Fraunces';font-weight:600;color:var(--green-deep);white-space:nowrap;font-size:17px}
+
+  /* CTA */
+  .cta{background:linear-gradient(160deg,#5C8A6A,#3F6B4D);color:#fff;border-radius:var(--radius);padding:46px 36px;text-align:center;margin:10px 0 0}
+  .cta h2{color:#fff}
+  .cta p{color:rgba(255,255,255,.9);max-width:520px;margin:10px auto 26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#fff;color:var(--green-deep);font-family:'Nunito';font-weight:800;
+    font-size:18px;padding:16px 34px;border-radius:50px;text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
+  .btn.wa{background:#25D366;color:#fff}
+
+  footer{text-align:center;padding:38px 0 60px;color:var(--soft-ink);font-size:15px}
+  footer strong{color:var(--ink)}
+
+  @media (max-width:600px){
+    body{font-size:17px}
+    section{padding:42px 0}
+    .card{flex-direction:column;gap:12px}
+    .hero{padding:48px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="paw">🐾</span>
+      <div class="eyebrow">Propuesta de servicio</div>
+      <h1>Un asistente que atiende a tus clientes por WhatsApp, todo el día</h1>
+      <p>Para que ningún dueño de mascota se quede sin respuesta — aunque la clínica esté llena, cerrada o en plena consulta.</p>
+      <div class="who">Preparado para <strong>Huellitas de Felicidad</strong> · Itagüí</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <div class="section-label">Por qué te escribo esto</div>
+      <h2>Hoy se están perdiendo clientes sin que te des cuenta</h2>
+      <p class="lead">Cada vez que alguien escribe por WhatsApp preguntando por un precio, un horario o una cita y nadie responde a tiempo, esa persona se va con la veterinaria de al lado. No es por mala atención — es porque nadie puede estar pegado al teléfono todo el día.</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">24/7</div>
+          <div class="lbl">Las personas escriben a toda hora, incluso cuando la clínica está cerrada</div>
+        </div>
+        <div class="stat">
+          <div class="num">5 min</div>
+          <div class="lbl">Si no respondes rápido, el cliente ya buscó a otro</div>
+        </div>
+        <div class="stat highlight">
+          <div class="num">0</div>
+          <div class="lbl">Mensajes perdidos cuando tienes un asistente que responde solo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-label">Qué vas a recibir</div>
+      <h2>Tu propio asistente por WhatsApp</h2>
+      <p class="lead">Es como tener una persona extra en recepción que nunca se cansa, contesta al instante y guarda toda la información ordenada. Funciona dentro del WhatsApp que ya usas.</p>
+
+      <div class="card">
+        <div class="ic">💬</div>
+        <div>
+          <h3>Responde las preguntas de siempre</h3>
+          <p>Horarios, ubicación, precios de consulta, vacunas, baño, qué servicios tienen. El asistente contesta solo, al instante, con la información que tú le des.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ic">📅</div>
+        <div>
+          <h3>Agenda las citas por ti</h3>
+          <p>Le pregunta al cliente el nombre, la mascota y para qué necesita la cita, y te pasa todo organizado para que tu equipo confirme. Nada de citas perdidas en medio de mil mensajes.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ic">🚨</div>
+        <div>
+          <h3>Orienta en una urgencia</h3>
+          <p>Si alguien escribe con una emergencia, el asistente le da una respuesta clara de inmediato y avisa a tu equipo para que atiendan rápido.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ic">🗂️</div>
+        <div>
+          <h3>Guarda la información de cada mascota</h3>
+          <p>Cada cliente y cada mascota quedan registrados en un sistema ordenado (tu propio "cuaderno digital"). Así sabes quién es quién, su historia y cómo contactarlo cuando quieras.</p>
+        </div>
+      </div>
+
+      <div class="system-box">
+        <div class="section-label" style="margin-top:0">Tu propio sistema</div>
+        <h3 style="font-size:23px;margin-bottom:8px">Y además tienes acceso a todo desde tu celular o computador</h3>
+        <p style="color:var(--soft-ink);margin-bottom:18px">Ese "cuaderno digital" es una plataforma completa que queda a tu nombre y a la que puedes entrar cuando quieras. No es solo donde se guardan los datos — es el centro de todo tu negocio. Esto es lo que puedes hacer dentro:</p>
+        <div class="sys-grid">
+          <div class="sys-item"><span>👀</span><div><strong>Ver todas las conversaciones</strong><p>Todos los chats de WhatsApp en un solo lugar, ordenados. Puedes entrar y responder tú misma cuando quieras.</p></div></div>
+          <div class="sys-item"><span>🐶</span><div><strong>La ficha de cada mascota y su dueño</strong><p>Nombre, teléfono, qué mascota tiene, qué citas ha pedido. Todo a la mano.</p></div></div>
+          <div class="sys-item"><span>📲</span><div><strong>Mandar mensajes a tus clientes</strong><p>Recordatorios de vacunas, promociones o avisos — a un cliente o a todos a la vez.</p></div></div>
+          <div class="sys-item"><span>📋</span><div><strong>Ver las citas solicitadas</strong><p>Quién pidió cita, para cuándo y para qué, sin perderte entre mensajes sueltos.</p></div></div>
+        </div>
+        <p class="note" style="margin-top:18px">🔑 <strong>El sistema queda tuyo.</strong> Yo te lo dejo montado, te doy tu acceso y te enseño a usarlo. Es tuyo para siempre, no lo arriendas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-label">Cómo lo hacemos</div>
+      <h2>El paso a paso, sin complicaciones para ti</h2>
+      <p class="lead">Yo me encargo de toda la parte técnica. Tú solo me das la información de la veterinaria y revisas que todo quede a tu gusto.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="dot"></div>
+          <div><h3>Me cuentas cómo funciona Huellitas</h3><p>Horarios, servicios, precios y las preguntas que más te hacen. Una sola conversación.</p></div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div><h3>Yo armo y conecto todo</h3><p>Construyo el asistente, lo conecto a tu WhatsApp y preparo el sistema donde se guarda la información.</p></div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div><h3>Lo probamos juntos</h3><p>Reviso que responda bien y ajustamos lo que quieras cambiar, hasta que quede perfecto.</p></div>
+        </div>
+        <div class="step">
+          <div class="dot"></div>
+          <div><h3>Queda funcionando</h3><p>Tu asistente empieza a atender clientes solo. Yo quedo pendiente de que todo siga funcionando.</p></div>
+        </div>
+      </div>
+      <div class="note">⏱️ <strong>Tiempo de entrega:</strong> entre 1 mes y mes y medio desde que arrancamos, ya tienes todo funcionando.</div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-label">Inversión</div>
+      <h2>Precio claro, sin sorpresas</h2>
+      <p class="lead">Dos partes muy sencillas: un pago único para crear todo, y un plan mensual para que nunca deje de funcionar y siempre esté actualizado.</p>
+
+      <div class="price-grid">
+        <div class="price-box">
+          <div class="tag">Pago único · creación</div>
+          <div class="amount">$1.200.000</div>
+          <div class="pay">COP · se paga con tarjeta</div>
+          <ul class="incl">
+            <li>Asistente de WhatsApp completo</li>
+            <li>Sistema que guarda clientes y mascotas</li>
+            <li>Conexión a tu WhatsApp actual</li>
+            <li>Pruebas y ajustes hasta que quede a tu gusto</li>
+          </ul>
+        </div>
+        <div class="price-box month">
+          <div class="tag">Plan de soporte y mejoras</div>
+          <div class="amount">$200.000</div>
+          <div class="pay">COP · cada mes</div>
+          <ul class="incl">
+            <li>El asistente siempre activo y funcionando</li>
+            <li>Cambios ilimitados de lo que ya existe</li>
+            <li>Actualizo precios, horarios, servicios y promociones</li>
+            <li>Soporte si algo falla, lo arreglo yo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">💡 <strong>¿Qué son los "cambios ilimitados"?</strong> Cada vez que necesites actualizar algo que ya tiene el asistente —un precio nuevo, un horario, una promoción, una respuesta— lo cambio sin costo extra, las veces que haga falta. Cosas nuevas (funciones o servicios que aún no existen) se cotizan aparte.</div>
+
+      <div class="pay-box">
+        <h3 style="font-size:21px;margin-bottom:10px">💳 Cómo pagas</h3>
+        <p style="color:var(--soft-ink);margin-bottom:14px">Te envío un link de pago seguro y eliges el método que más te convenga:</p>
+        <div class="pay-methods">
+          <span>💳 Tarjeta de crédito</span>
+          <span>💳 Tarjeta débito</span>
+          <span>🏦 Transferencia</span>
+          <span>💵 Efectivo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="upsell">
+        <div class="section-label">Si quieres crecer más adelante</div>
+        <h2>Cuando estés lista, podemos ir por más</h2>
+        <p class="lead" style="margin-bottom:18px">No hace falta decidir esto ahora. Pero quiero que sepas hacia dónde podemos llevar a Huellitas cuando el asistente ya esté funcionando.</p>
+
+        <div class="up-item">
+          <div class="ic">⭐</div>
+          <div style="flex:1">
+            <h3>Aparecer en Google y conseguir más reseñas</h3>
+            <p>Hoy tus vecinos aparecen primero en Google con cientos de reseñas, y Huellitas casi no se ve. Puedo arreglar tu perfil de Google y crear un sistema que le pida una reseña a cada cliente atendido, automáticamente por WhatsApp. Es lo que más clientes nuevos te puede traer.</p>
+          </div>
+          <div class="pp">Precio a definir</div>
+        </div>
+        <div class="up-item">
+          <div class="ic">🌐</div>
+          <div style="flex:1">
+            <h3>Página web propia</h3>
+            <p>Una página sencilla y bonita con tus servicios, horarios, ubicación y un botón directo a WhatsApp. Para que quien te busque en internet te encuentre y confíe.</p>
+          </div>
+          <div class="pp">+$800.000 COP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="cta">
+        <h2>¿Lista para que ningún cliente se quede sin respuesta?</h2>
+        <p>Escríbeme y arrancamos cuando quieras. Te acompaño en todo el proceso, paso a paso.</p>
+        <a class="btn wa" href="https://wa.me/573013362292" target="_blank" rel="noopener">💬 Hablemos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Propuesta preparada por <strong>Jerónimo Taborda</strong><br>
+      📱 +57 301 3362292 · Especialista en automatización con IA<br>
+      <span style="font-size:13px;opacity:.7">Hecha con cuidado para Huellitas de Felicidad 🐾</span>
+    </div>
+  </footer>
+
+</body>
+</html>
